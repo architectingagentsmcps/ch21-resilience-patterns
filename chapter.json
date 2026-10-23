@@ -1,0 +1,104 @@
+{
+  "number": 21,
+  "slug": "resilience-patterns",
+  "title": "Reconcile Before Retrying",
+  "goal": "Persist start intent, reconcile actual Temporal executions and recover bounded read-only jobs across lost acknowledgements and outages.",
+  "port": 8300,
+  "questions": [
+    {
+      "id": "q1",
+      "question": "What is persisted before the engine start request?",
+      "options": [
+        "The immutable request intent and fingerprint",
+        "A fabricated success",
+        "A learner password",
+        "A final score"
+      ],
+      "correct": 0,
+      "explanation": "The immutable request intent and fingerprint."
+    },
+    {
+      "id": "q2",
+      "question": "How is an uncertain start retried safely here?",
+      "options": [
+        "Invent a new ID",
+        "Reuse the same request and engine workflow ID",
+        "Assume it never started",
+        "Disable duplicate checks"
+      ],
+      "correct": 1,
+      "explanation": "Reuse the same request and engine workflow ID."
+    },
+    {
+      "id": "q3",
+      "question": "What does a same-key changed payload cause?",
+      "options": [
+        "A second hidden workflow",
+        "A silent overwrite",
+        "Conflict",
+        "A higher budget"
+      ],
+      "correct": 2,
+      "explanation": "Conflict."
+    },
+    {
+      "id": "q4",
+      "question": "Which activity error may retry here?",
+      "options": [
+        "Invalid arithmetic evidence",
+        "A stale source revision",
+        "Unknown tool permission",
+        "A transient native-MCP transport outage"
+      ],
+      "correct": 3,
+      "explanation": "A transient native-MCP transport outage."
+    },
+    {
+      "id": "q5",
+      "question": "What is the configured retry bound?",
+      "options": [
+        "Unlimited attempts",
+        "Three activities with at most three attempts each",
+        "One thousand calls",
+        "An unbounded fallback loop"
+      ],
+      "correct": 1,
+      "explanation": "Three activities with at most three attempts each."
+    },
+    {
+      "id": "q6",
+      "question": "What proves recovery beyond a diagram?",
+      "options": [
+        "Only a green logo",
+        "Only an installed SDK",
+        "Actual API/worker restart, engine history and dependency outage tests",
+        "Only a README"
+      ],
+      "correct": 2,
+      "explanation": "Actual API/worker restart, engine history and dependency outage tests."
+    },
+    {
+      "id": "q7",
+      "question": "Does zero duplicate scheduling imply general exactly-once side effects?",
+      "options": [
+        "No, these activities are read-only and the scope is local",
+        "Yes",
+        "Only after a retry",
+        "Only with Azure"
+      ],
+      "correct": 0,
+      "explanation": "No, these activities are read-only and the scope is local."
+    }
+  ],
+  "knowledge": {
+    "about": "Chapter 21: Reconcile Before Retrying. Persist start intent, reconcile actual Temporal executions and recover bounded read-only jobs across lost acknowledgements and outages. Original partial v1.1 author-draft content; independent review pending. Local proofs are not production qualification.",
+    "concept": "Persist start intent, reconcile actual Temporal executions and recover bounded read-only jobs across lost acknowledgements and outages. Keep the successful and adverse outcomes; explain the boundary.",
+    "architecture": "React retained request key -> API -> PostgreSQL intent -> actual Temporal ID/memo reconciliation -> separate recovery worker -> bounded native MCP activities. Actual Temporal UI shows durable history; API/worker restart does not invent another job.",
+    "patterns": "Persist intent before start, reject same-key mutation, reconcile uncertain acceptance, retry only transport failures, and retain explicit failures without provider fallback.",
+    "formulas": "Three activities x at most three attempts = nine configured attempts, not an assertion that nine occurred. Retry waits 5 then 10 seconds; verified results record actual activity attempt numbers. Unknown failed attempts are not reported as zero.",
+    "glossary": "Intent: durable requested work, not proof of acceptance. Reconciliation: inspect the same engine ID. Retry: bounded read-only attempt. Replay: recover recorded orchestration.",
+    "models": "New labs are deterministic retained reference/control contracts. Azure remains an explicit optional shared-baseline proposer, never authority or silent fallback.",
+    "code": "chapter_features.py wires the actual APIs. authorization.py maps issued identities and scoped rows. threat_boundary.py separates note data from execution authority; notes_mcp.py and evidence_agent.py run separately. job_commands.py persists intent; recovery_workflow.py/recovery_worker.py separate replay-safe orchestration from I/O.",
+    "tools": "Python, FastAPI, Pydantic, HTTPX, SQLAlchemy, PostgreSQL, native MCP, React, TypeScript, Vite, Docker Compose, pytest and Playwright. Chapter 21 actually uses Temporal server/worker/UI; earlier chapters' LangGraph is not needed here."
+  }
+}

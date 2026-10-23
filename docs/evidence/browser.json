@@ -1,0 +1,16 @@
+{
+  "status": "passed",
+  "chapter": 21,
+  "checks": [
+    "chapter-specific overview",
+    "corrupt saved command is explicit, blocks a new start, and can be deliberately forgotten",
+    "actual accepted-but-reply-lost start, browser reload and immutable-key reconciliation",
+    "actual completed Temporal recovery history for the same execution",
+    "390px layout without document horizontal overflow",
+    "shared native-MCP baseline preserved",
+    "OpenAPI inventory matches actual endpoints and self-hosted Swagger works",
+    "specific concept flashcards and source explanations",
+    "seven distinct original questions graded"
+  ],
+  "page_errors": []
+}

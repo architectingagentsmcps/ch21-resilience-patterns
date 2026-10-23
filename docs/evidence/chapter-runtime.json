@@ -1,0 +1,80 @@
+{
+  "status": "passed",
+  "chapter": 21,
+  "checks": [
+    "actual engine accepts before controlled acknowledgement loss; exact retry reuses one run",
+    "one native workflow start and exactly three scheduled/completed read-only activities",
+    "same-key mutation conflicts; unapproved/invalid/under-budget jobs do not start"
+  ],
+  "artifacts": {
+    "result": {
+      "status": "completed",
+      "reason_code": "RECOVERED_PACK_VERIFIED",
+      "workflow_id": "recoverable-pack-6c35d4be-54c6-4a59-a583-6248478d41d6",
+      "run_id": "a2a9d080-adbb-45b3-8496-9feb64a27705",
+      "replayed": false,
+      "results": [
+        {
+          "document_id": "network-access-vlans",
+          "review_status": "author-draft",
+          "source_sha256": "4a0a4b8551f8488ba657d888f1201cdabf33b247f412889811bc6f2a72a608ab",
+          "text": "# VLANs and broadcast domains\n\nOriginal pilot lesson. Objective introduced: 200-301 v1.1, 2.1. Independent\ntechnical review is pending. The pilot does not configure real switches.\n\n## Explain\n\nA VLAN is a logical Layer 2 broadcast domain.\n\nA Layer 2 broadcast in VLAN 10 is not ordinarily forwarded into VLAN 20 by\nswitching alone. Communication between different IP subnets on these VLANs\nrequires a routing function and permitted policy. A VLAN is not encryption\nand does not replace access control.\n\n## Worked example\n\nImagine one switch with four untagged data access ports:\n\n    Accounting A -- [VLAN 10]       [VLAN 20] -- Training A\n    Accounting B -- [VLAN 10]       [VLAN 20] -- Training B\n\nAn Accounting A ARP broadcast stays within VLAN 10's Layer 2 broadcast domain.\nThe drawing omits trunks and routing deliberately. A data access port ordinarily\nbelongs to one data VLAN; voice-VLAN configurations are a separate case.\n\nAn 802.1Q trunk can carry multiple permitted VLANs between switches. Native-VLAN\nand allowed-VLAN settings matter; \"trunk\" does not mean every VLAN is always\nforwarded or every frame is tagged.\n\n## Common mistake\n\nTwo computers plugged into the same physical switch need not share a broadcast\ndomain. Conversely, one VLAN may span several switches over suitable links.\n\n## Practise\n\n1. Does placing two ports in different VLANs encrypt their traffic? Answer: no.\n   VLAN membership separates Layer 2 forwarding domains; it is not cryptography.\n2. Can two hosts in different IP subnets communicate through Layer 2 switching\n   alone? Answer: no; their inter-subnet traffic needs a routing function.\n\n## Reference and scope\n\nObjective source: https://learningnetwork.cisco.com/s/ccna-v1-1-exam-topics\nThis introduces the concept. Configuration, verification, native VLANs, voice\nVLANs, and inter-VLAN exercises still need separate reviewed modules.\n",
+          "title": "VLANs and broadcast domains"
+        },
+        {
+          "document_id": "network-access-vlans",
+          "review_status": "author-draft",
+          "source_sha256": "4a0a4b8551f8488ba657d888f1201cdabf33b247f412889811bc6f2a72a608ab",
+          "text": "1. Does placing two ports in different VLANs encrypt their traffic? Answer: no.\n   VLAN membership separates Layer 2 forwarding domains; it is not cryptography.\n2. Can two hosts in different IP subnets communicate through Layer 2 switching\n   alone? Answer: no; their inter-subnet traffic needs a routing function.",
+          "title": "VLANs and broadcast domains"
+        },
+        {
+          "result": {
+            "broadcast": "192.0.2.127",
+            "first_host": "192.0.2.65",
+            "input": "192.0.2.70/26",
+            "interpretation": "ordinary broadcast subnet",
+            "last_host": "192.0.2.126",
+            "netmask": "255.255.255.192",
+            "network": "192.0.2.64/26",
+            "prefix": 26,
+            "usable_hosts": 62
+          },
+          "status": "completed"
+        }
+      ],
+      "attempts": [
+        1,
+        1,
+        1
+      ],
+      "qualification": "Actual Temporal; three read-only activities, at most three attempts each. Attempts list counts only verified completed parts, not unknown failed attempts. Local recovery proof, not production disaster-recovery qualification."
+    },
+    "events": [
+      "EVENT_TYPE_WORKFLOW_EXECUTION_STARTED",
+      "EVENT_TYPE_WORKFLOW_TASK_SCHEDULED",
+      "EVENT_TYPE_WORKFLOW_TASK_STARTED",
+      "EVENT_TYPE_WORKFLOW_TASK_COMPLETED",
+      "EVENT_TYPE_ACTIVITY_TASK_SCHEDULED",
+      "EVENT_TYPE_ACTIVITY_TASK_STARTED",
+      "EVENT_TYPE_ACTIVITY_TASK_COMPLETED",
+      "EVENT_TYPE_WORKFLOW_TASK_SCHEDULED",
+      "EVENT_TYPE_WORKFLOW_TASK_STARTED",
+      "EVENT_TYPE_WORKFLOW_TASK_COMPLETED",
+      "EVENT_TYPE_ACTIVITY_TASK_SCHEDULED",
+      "EVENT_TYPE_ACTIVITY_TASK_STARTED",
+      "EVENT_TYPE_ACTIVITY_TASK_COMPLETED",
+      "EVENT_TYPE_WORKFLOW_TASK_SCHEDULED",
+      "EVENT_TYPE_WORKFLOW_TASK_STARTED",
+      "EVENT_TYPE_WORKFLOW_TASK_COMPLETED",
+      "EVENT_TYPE_ACTIVITY_TASK_SCHEDULED",
+      "EVENT_TYPE_ACTIVITY_TASK_STARTED",
+      "EVENT_TYPE_ACTIVITY_TASK_COMPLETED",
+      "EVENT_TYPE_WORKFLOW_TASK_SCHEDULED",
+      "EVENT_TYPE_WORKFLOW_TASK_STARTED",
+      "EVENT_TYPE_WORKFLOW_TASK_COMPLETED",
+      "EVENT_TYPE_WORKFLOW_EXECUTION_COMPLETED"
+    ]
+  },
+  "recorded_at": "2026-10-22T17:06:56.536528+00:00"
+}
